@@ -70,7 +70,7 @@ function buildBridgeUrl(
 }
 
 export default function PlanStep() {
-  const { state } = useQuiz();
+  const { state, discountPercent } = useQuiz();
   const { dog, health } = state;
   const utm = useUTM();
 
@@ -103,7 +103,7 @@ export default function PlanStep() {
         <span className="text-[13px] font-bold text-[#002B49]">
           ASSICURATI IL{" "}
           <span className="inline-flex items-center justify-center bg-[#E1251B] text-white text-[12px] font-extrabold rounded-full px-2.5 py-0.5 mx-1">
-            -{quizData.discountPercent}%
+            -{discountPercent}%
           </span>
           {" "}DI SCONTO SULLA PRIMA BOX
         </span>

@@ -34,9 +34,9 @@ function QuizContent() {
   );
 }
 
-export default function QuizWidget() {
+export default function QuizWidget({ discountPercent }: { discountPercent?: number }) {
   return (
-    <QuizProvider>
+    <QuizProvider discountPercent={discountPercent}>
       <QuizContent />
     </QuizProvider>
   );

@@ -102,7 +102,7 @@
     { "value": "problemi-ai-reni", "label": "Problemi ai reni" },
     { "value": "nessuno", "label": "Nessuno", "exclusive": true }
   ],
-  "discountBanner": "ASSICURATI IL -40% DI SCONTO SULLA PRIMA BOX",
-  "discountPercent": 40,
+  "discountBanner": "ASSICURATI IL -50% DI SCONTO SULLA PRIMA BOX",
+  "discountPercent": 50,
   "submitUrl": "https://dogheroes-production.myshopify.com/pages/quiz"
 }

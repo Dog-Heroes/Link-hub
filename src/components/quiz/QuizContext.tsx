@@ -106,12 +106,13 @@ function quizReducer(state: QuizState, action: QuizAction): QuizState {
 const QuizContext = createContext<{
   state: QuizState;
   dispatch: Dispatch<QuizAction>;
+  discountPercent: number;
 } | null>(null);
 
-export function QuizProvider({ children }: { children: ReactNode }) {
+export function QuizProvider({ children, discountPercent = 50 }: { children: ReactNode; discountPercent?: number }) {
   const [state, dispatch] = useReducer(quizReducer, initialState);
   return (
-    <QuizContext.Provider value={{ state, dispatch }}>
+    <QuizContext.Provider value={{ state, dispatch, discountPercent }}>
       {children}
     </QuizContext.Provider>
   );
