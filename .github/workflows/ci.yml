@@ -2,7 +2,10 @@
 # questo repo e' pubblico e non puo' richiamare i workflow riutilizzabili del repo privato.
 name: CI
 on:
+  # Controlli sulla PR solo dopo l'approvazione Codex: il runner della dashboard mette
+  # l'etichetta codex-approved (a mano per le PR senza review). Vedi Dog-Heroes/ci-workflows.
   pull_request:
+    types: [labeled]
   push:
     branches: [main]
 
@@ -11,6 +14,7 @@ permissions:
 
 jobs:
   secrets:
+    if: github.event_name != 'pull_request' || github.event.label.name == 'codex-approved'
     name: Secret scan
     runs-on: ubuntu-latest
     steps:
@@ -49,6 +53,7 @@ jobs:
           fi
 
   node:
+    if: github.event_name != 'pull_request' || github.event.label.name == 'codex-approved'
     name: Node CI
     runs-on: ubuntu-latest
     steps:
